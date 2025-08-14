@@ -1,0 +1,547 @@
+<!-- <!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Drop Box</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-box {
+      display: inline-block;
+      margin: 20px;
+      padding: 30px;
+      border: 2px dashed #26c6da;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease-in-out;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .upload-box:hover {
+      background-color: #e0f7fa;
+      transform: scale(1.05);
+    }
+
+    input[type='file'] {
+      display: none;
+    }
+
+    .label-text {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: #00796b;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .analyse-button {
+      margin-top: 40px;
+      padding: 12px 30px;
+      background-color: #00acc1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .analyse-button:hover {
+      background-color: #00838f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="upload-form" enctype="multipart/form-data">
+      <label class="upload-box" for="magicBoxUpload">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Magic Box Icon" width="60">
+        <span class="label-text">Magic Box Report Drop Box</span>
+        <input type="file" id="magicBoxUpload" name="magicBoxUpload" />
+      </label>
+
+      <label class="upload-box" for="dayforceUpload">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Dayforce Icon" width="60">
+        <span class="label-text">Dayforce Report Drop Box</span>
+        <input type="file" id="dayforceUpload" name="dayforceUpload" />
+      </label>
+
+      <br />
+      <button class="analyse-button" type="submit">Analyse</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("upload-form").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const formData = new FormData();
+      const magicBoxFile = document.getElementById("magicBoxUpload").files[0];
+      const dayforceFile = document.getElementById("dayforceUpload").files[0];
+
+      if (magicBoxFile) formData.append("magicBoxUpload", magicBoxFile);
+      if (dayforceFile) formData.append("dayforceUpload", dayforceFile);
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error("Upload failed.");
+        }
+
+        const result = await response.json();
+        alert("Prediction complete. R²: " + result.r2_score + ", MSE: " + result.mse);
+      } catch (error) {
+        console.error(error);
+        alert("An error occurred during upload or analysis.");
+      }
+    });
+  </script>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Drop Box</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-box {
+      display: inline-block;
+      margin: 20px;
+      padding: 30px;
+      border: 2px dashed #26c6da;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease-in-out;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .upload-box:hover {
+      background-color: #e0f7fa;
+      transform: scale(1.05);
+    }
+
+    input[type='file'] {
+      display: none;
+    }
+
+    .label-text {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: #00796b;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .analyse-button {
+      margin-top: 40px;
+      padding: 12px 30px;
+      background-color: #00acc1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .analyse-button:hover {
+      background-color: #00838f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="upload-form" enctype="multipart/form-data">
+      <label class="upload-box" for="magicBoxUpload">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Magic Box Icon" width="60">
+        <span class="label-text">Magic Box Report Drop Box</span>
+        <input type="file" id="magicBoxUpload" name="magicBoxUpload" accept=".xlsx,.csv" required />
+      </label>
+
+      <label class="upload-box" for="dayforceUpload">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Dayforce Icon" width="60">
+        <span class="label-text">Dayforce Report Drop Box</span>
+        <input type="file" id="dayforceUpload" name="dayforceUpload" accept=".xlsx,.csv" required />
+      </label>
+
+      <br />
+      <button class="analyse-button" type="submit">Analyse</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("upload-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const magicBoxFile = document.getElementById("magicBoxUpload").files[0];
+      const dayforceFile = document.getElementById("dayforceUpload").files[0];
+
+      const allowedExtensions = [".xlsx", ".csv"];
+      function isAllowed(file) {
+        return file && allowedExtensions.some(ext => file.name.toLowerCase().endsWith(ext));
+      }
+
+      if (!isAllowed(magicBoxFile) || !isAllowed(dayforceFile)) {
+        alert("❌ Please upload valid .xlsx or .csv files for both inputs.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("magicBoxUpload", magicBoxFile);
+      formData.append("dayforceUpload", dayforceFile);
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/upload", {
+          method: "POST",
+          body: formData
+        });
+
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error(errText || "Upload failed.");
+        }
+
+        const result = await response.json();
+        alert("✅ Prediction complete!\nR²: " + result.r2_score + "\nMSE: " + result.mse);
+      } catch (error) {
+        console.error(error);
+        alert("❌ An error occurred: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Drop Box</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-box {
+      display: inline-block;
+      margin: 20px;
+      padding: 30px;
+      border: 2px dashed #26c6da;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease-in-out;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .upload-box:hover {
+      background-color: #e0f7fa;
+      transform: scale(1.05);
+    }
+
+    input[type='file'] {
+      display: none;
+    }
+
+    .label-text {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.2em;
+      color: #00796b;
+    }
+
+    .filename-display {
+      font-size: 0.9em;
+      margin-top: 8px;
+      color: #333;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .analyse-button {
+      margin-top: 40px;
+      padding: 12px 30px;
+      background-color: #00acc1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .analyse-button:hover:enabled {
+      background-color: #00838f;
+    }
+
+    .analyse-button:disabled {
+      background-color: #b2ebf2;
+      cursor: not-allowed;
+    }
+    /* .analyse-button:hover {
+      background-color: #00838f;
+    } */
+    #loading-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.8);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #00acc1;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="upload-form" enctype="multipart/form-data">
+      <label class="upload-box" for="magicBoxUpload">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Magic Box Icon" width="60">
+        <span class="label-text">Magic Box Report Drop Box</span>
+        <input type="file" id="magicBoxUpload" name="magicBoxUpload" accept=".csv,.xlsx" />
+        <div id="magicBoxFileName" class="filename-display">No file chosen</div>
+      </label>
+
+      <label class="upload-box" for="dayforceUpload">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Dayforce Icon" width="60">
+        <span class="label-text">Dayforce Report Drop Box</span>
+        <input type="file" id="dayforceUpload" name="dayforceUpload" accept=".csv,.xlsx" />
+        <div id="dayforceFileName" class="filename-display">No file chosen</div>
+      </label>
+
+      <br />
+      <button class="analyse-button" type="submit" id="analyse-button">Analyse</button>
+    </form>
+  </div>
+  <div id="loading-overlay" style = "display:none">
+    <div class="spinner"></div>
+    <p>Processing... Please wait</p>
+  </div>
+
+  <!-- <script>
+    const magicInput = document.getElementById("magicBoxUpload");
+    const dayforceInput = document.getElementById("dayforceUpload");
+    const magicBoxFileName = document.getElementById("magicBoxFileName");
+    const dayforceFileName = document.getElementById("dayforceFileName");
+  
+    magicInput.addEventListener("change", () => {
+      magicBoxFileName.textContent = magicInput.files[0]?.name || "No file chosen";
+    });
+  
+    dayforceInput.addEventListener("change", () => {
+      dayforceFileName.textContent = dayforceInput.files[0]?.name || "No file chosen";
+    });
+  
+    document.getElementById("upload-form").addEventListener("submit", async function(event) {
+      event.preventDefault();
+  
+      const formData = new FormData();
+      const magicBoxFile = magicInput.files[0];
+      const dayforceFile = dayforceInput.files[0];
+  
+      if (!magicBoxFile || !dayforceFile) {
+        alert("Please upload both Magic Box and Dayforce files.");
+        return;
+      }
+  
+      formData.append("magicBoxUpload", magicBoxFile);
+      formData.append("dayforceUpload", dayforceFile);
+  
+      try {
+        const response = await fetch("http://127.0.0.1:8000/upload", {
+          method: "POST",
+          body: formData,
+        });
+  
+        if (!response.ok) throw new Error("Upload failed.");
+  
+        // Convert response to blob
+        const blob = await response.blob();
+  
+        // Extract filename from headers (fallback if none)
+        const disposition = response.headers.get("Content-Disposition");
+        let filename = "Final_Merged_Report.xlsx";
+        if (disposition && disposition.includes("filename=")) {
+          filename = disposition.split("filename=")[1].replace(/["']/g, "");
+        }
+  
+        // Create a temporary download link
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+  
+        alert("✅ Report generated and downloaded!");
+      } catch (error) {
+        console.error(error);
+        alert("❌ Error: " + error.message);
+      }
+    });
+  </script> -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const analyseBtn = document.getElementById("analyse-button");
+      const overlay = document.getElementById("loading-overlay");
+      const magicInput = document.getElementById("magicBoxUpload");
+      const dayforceInput = document.getElementById("dayforceUpload");
+      const magicBoxFileName = document.getElementById("magicBoxFileName");
+      const dayforceFileName = document.getElementById("dayforceFileName");
+
+      magicInput.addEventListener("change", () => {
+        magicBoxFileName.textContent = magicInput.files[0]?.name || "No file chosen";
+      });
+
+      dayforceInput.addEventListener("change", () => {
+        dayforceFileName.textContent = dayforceInput.files[0]?.name || "No file chosen";
+      });
+
+      document.getElementById("upload-form").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const magicBoxFile = magicInput.files[0];
+        const dayforceFile = dayforceInput.files[0];
+
+        if (!magicBoxFile || !dayforceFile) {
+          alert("Please upload both Magic Box and Dayforce files.");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("magicBoxUpload", magicBoxFile);
+        formData.append("dayforceUpload", dayforceFile);
+
+        try {
+          overlay.style.display = "flex";  // Show spinner
+          analyseBtn.disabled = true;
+          analyseBtn.textContent = "Processing...";
+
+          const response = await fetch("http://127.0.0.1:8000/upload", {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!response.ok) throw new Error("Upload failed.");
+
+          const blob = await response.blob();
+
+          // Trigger file download
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Final_Merged_Report_With_Experience.xlsx";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.URL.revokeObjectURL(url);
+
+          alert("✅ Report generated and downloaded!");
+
+          setTimeout(() =>{
+            window.location.href = "analyse.html";
+          }, 1000);
+        } catch (error) {
+          console.error(error);
+          alert("❌ Error: " + error.message);
+        } finally {
+          overlay.style.display = "none";  // Hide spinner
+          analyseBtn.disabled = false;
+          analyseBtn.textContent = "Analyse";
+        }
+      });
+    });
+  </script>
+</body> 
+</html>
